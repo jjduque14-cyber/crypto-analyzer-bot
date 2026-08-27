@@ -1,8 +1,14 @@
 const { Telegraf } = require('telegraf');
 const axios = require('axios');
-require('dotenv').config();
 
-const bot = new Telegraf(process.env.TELEGRAM_BOT_TOKEN);
+const token = process.env.TELEGRAM_BOT_TOKEN;
+
+if (!token) {
+  console.error('❌ ERROR: TELEGRAM_BOT_TOKEN no configurado en Railway');
+  process.exit(1);
+}
+
+const bot = new Telegraf(token);
 
 bot.start((ctx) => {
   ctx.reply('🤖 Bot Crypto Analyzer\n\n/analyze <wallet>\n/help');
